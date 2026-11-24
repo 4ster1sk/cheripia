@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 <template>
 <PageWithHeader v-model:tab="tab" :actions="headerActions" :tabs="headerTabs" :swipable="true" :notification="notification">
-	<div :class="{['_spacer']: !notification }" style="--MI_SPACER-w: 800px;">
+	<div :class="{['_spacer']: !notification }" style="--MI_SPACER-w: 800px;" data-testid="notifications-page">
 		<div v-if="tab === 'all'">
 			<MkStreamingNotificationsTimeline :class="[$style.notifications, { [$style.noRadius]: notification }]" :excludeTypes="excludeTypes"/>
 		</div>
