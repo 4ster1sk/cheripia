@@ -41369,6 +41369,8 @@ export interface operations {
                 }) & {
                     /** @description The local host is represented with `null`. */
                     host?: string | null;
+                    /** @default true */
+                    detailed?: boolean;
                 };
             };
         };
@@ -41379,7 +41381,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['UserDetailed'] | components['schemas']['UserDetailed'][];
+                    'application/json': components['schemas']['UserLite'] | components['schemas']['UserDetailed'] | components['schemas']['UserLite'][] | components['schemas']['UserDetailed'][];
                 };
             };
             /** @description Client error */
