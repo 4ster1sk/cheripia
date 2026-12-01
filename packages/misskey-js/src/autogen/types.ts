@@ -41370,7 +41370,7 @@ export interface operations {
                     /** @description The local host is represented with `null`. */
                     host?: string | null;
                     /** @default true */
-                    detailed?: boolean;
+                    detail?: boolean;
                 };
             };
         };

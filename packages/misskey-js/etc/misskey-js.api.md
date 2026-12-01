@@ -1592,13 +1592,13 @@ export type Endpoints = Overwrite<Endpoints_2, {
                 [
                     {
                     userIds: string[];
-                    detailed: false;
+                    detail: false;
                 },
                 UserLite[]
                 ],
                 [
                     {
-                    detailed: false;
+                    detail: false;
                 },
                 UserLite
                 ],

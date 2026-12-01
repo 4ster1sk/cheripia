@@ -106,7 +106,7 @@ export const paramDef = {
 					nullable: true,
 					description: 'The local host is represented with `null`.',
 				},
-				detailed: { type: 'boolean', default: true },
+				detail: { type: 'boolean', default: true },
 			},
 		},
 	],
@@ -161,7 +161,7 @@ export default class extends Endpoint<typeof meta, typeof paramDef> { // eslint-
 					if (user != null) _users.push(user);
 				}
 
-				const _userMap = await this.userEntityService.packMany(_users, me, { schema: ps.detailed ? 'UserDetailed' : 'UserLite' })
+				const _userMap = await this.userEntityService.packMany(_users, me, { schema: ps.detail ? 'UserDetailed' : 'UserLite' })
 					.then(users => new Map(users.map(u => [u.id, u])));
 				return _users.map(u => _userMap.get(u.id)!);
 			} else {
@@ -200,7 +200,7 @@ export default class extends Endpoint<typeof meta, typeof paramDef> { // eslint-
 				}
 
 				return await this.userEntityService.pack(user, me, {
-					schema: ps.detailed ? 'UserDetailed' : 'UserLite',
+					schema: ps.detail ? 'UserDetailed' : 'UserLite',
 				});
 			}
 		});
