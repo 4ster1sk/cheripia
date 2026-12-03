@@ -89,9 +89,9 @@ function pickValidCachedEmojis(
 	const parsed = new Map<string, string>();
 	for (const name of onlyNames) {
 		if (!Object.hasOwn(cached, name)) continue;
-		const url = cached[name];
-		if (isValidRemoteEmojiEntry({ name, url })) {
-			parsed.set(name, url);
+		const entry = { name, url: cached[name] };
+		if (isValidRemoteEmojiEntry(entry)) {
+			parsed.set(entry.name, entry.url);
 		}
 	}
 	return parsed;
