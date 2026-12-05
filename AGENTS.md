@@ -88,9 +88,13 @@
 | Backend e2e test (fork 独自のみ) | `pnpm --filter backend test:e2e:cheripia` |
 | Backend オブジェクトストレージ E2E (要 S3 互換ストレージ) | `pnpm --filter backend test:e2e:object-storage` |
 | Backend federation test | `pnpm --filter backend test:fed` |
+| Backend federation test (upstream のみ) | `pnpm --filter backend test:fed:upstream` |
 | Backend federation test (fork 独自のみ) | `pnpm --filter backend test:fed:cheripia` |
 | Backend federation test (local Docker) | `packages/backend/test-federation/run-local-docker.sh` |
 | Frontend unit test | `pnpm --filter frontend test` |
+| Frontend e2e test | `pnpm --filter frontend test:e2e` |
+| Frontend e2e test (upstream のみ) | `pnpm --filter frontend test:e2e:upstream` |
+| Frontend e2e test (fork 独自のみ) | `pnpm --filter frontend test:e2e:cheripia` |
 | Migration 差分検査 (pending DDL) | `pnpm --filter backend check-migrations` |
 | `misskey-js` 再生成 (API 変更後必須) | `pnpm build-misskey-js-with-types` |
 | 全体ビルド | `pnpm build` |

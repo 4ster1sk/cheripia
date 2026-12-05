@@ -55,18 +55,20 @@ pnpm --filter backend test:e2e -- packages/backend/test/e2e/nodeinfo.ts
 See [`/packages/backend/test-federation/README.md`](/packages/backend/test-federation/README.md).
 
 Federation tests are also split into upstream (`test/`) and fork-only (`test-cheripia/`) directories.
-Run both with `pnpm --filter backend test:fed`, or fork-only tests with:
+Run both with `pnpm --filter backend test:fed`, or one side only:
 
 ```sh
+pnpm --filter backend test:fed:upstream
 pnpm --filter backend test:fed:cheripia
 ```
 
 ## Frontend
 Frontend E2E tests are also split into upstream (`test/e2e/`) and fork-only (`test/e2e-cheripia/`) directories.
-`test:e2e` runs both Playwright projects, while the dedicated command runs only the fork-only project:
+`test:e2e` runs both Playwright projects, while the dedicated commands run only one side:
 
 ```sh
 pnpm --filter frontend test:e2e           # both
+pnpm --filter frontend test:e2e:upstream  # test/e2e only
 pnpm --filter frontend test:e2e:cheripia  # test/e2e-cheripia only
 ```
 
