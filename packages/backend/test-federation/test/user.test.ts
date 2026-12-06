@@ -170,7 +170,7 @@ describe('User', () => {
 				await waitForFollowRelation(bob, alice, 1);
 			});
 
-			// cheripia: forkでは localOnly が常に false に固定されているため、このテストで想定する挙動は存在しない。fork版は存在しない
+			// cheripia: forkでは localOnly が常に false になり、ピン留めも通常どおり連合されるため、このテストの前提が成立しない。fork版は存在しない
 			test.skip('Pinning localOnly Note is not delivered', async () => {
 				const note = (await alice.client.request('notes/create', { text: 'a', localOnly: true })).createdNote;
 				await alice.client.request('i/pin', { noteId: note.id });

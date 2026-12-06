@@ -109,7 +109,7 @@ describe('Block', () => {
 			]);
 		});
 
-		// cheripia: forkで期待値が異なるため skip。fork版は test-cheripia/block.test.ts で検証
+		// cheripia: forkではブロック後に ap/show でノートを解決できない（NO_SUCH_OBJECT）ため、上流の「ブロック後にノートを作成・解決する」手順では検証できない。fork版は test-cheripia/block.test.ts で検証
 		test.skip('Cannot reply if blocked', async () => {
 			await alice.client.request('blocking/create', { userId: bobInA.id });
 			await waitForBlocked(bob, aliceInB.id);
@@ -125,7 +125,7 @@ describe('Block', () => {
 			);
 		});
 
-		// cheripia: forkで期待値が異なるため skip。fork版は test-cheripia/block.test.ts で検証
+		// cheripia: forkではブロック解除（Undo(Block)）が相手側に反映されるまで待つ必要があるため、上流の sleep() だけではリプライ成功を検証できない。fork版は test-cheripia/block.test.ts で検証
 		test.skip('Can reply if unblocked', async () => {
 			await alice.client.request('blocking/delete', { userId: bobInA.id });
 			await sleep();
@@ -154,7 +154,7 @@ describe('Block', () => {
 			]);
 		});
 
-		// cheripia: forkで期待値が異なるため skip。fork版は test-cheripia/block.test.ts で検証
+		// cheripia: forkではブロック後に ap/show でノートを解決できないため、ブロック前に解決するfork版で検証。fork版は test-cheripia/block.test.ts
 		test.skip('Cannot reaction if blocked', async () => {
 			await alice.client.request('blocking/create', { userId: bobInA.id });
 			await waitForBlocked(bob, aliceInB.id);
@@ -171,7 +171,7 @@ describe('Block', () => {
 		});
 
 		// FIXME: this is invalid case
-		// cheripia: forkでは期待値が異なるinvalidケースのため skip。fork版は存在しない
+		// cheripia: forkでは解除後のリアクション成功を別テスト（Can reaction if unblocked）で検証するため、このinvalidケースは採用していない。fork版は存在しない
 		test.skip('Cannot reaction even if unblocked', async () => {
 			// unblock here
 			await alice.client.request('blocking/delete', { userId: bobInA.id });

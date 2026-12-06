@@ -120,9 +120,9 @@ describe('Timeline', () => {
 				await postAndCheckReception(homeTimeline, true, { visibility: 'specified', visibleUserIds: [bobInA.id] });
 			});
 
-			// cheripia: forkで localOnly が常に false のため、このテストは成立しない。fork版は存在しない。
+			// cheripia: forkでは localOnly が常に false になり、リモートフォロイーのノートも通常どおり配送されるため、このテストは成立しない。fork版は存在しない
 			test.skip('Don\'t receive remote followee\'s localOnly Note', async () => {
-				// @ts-expect-error cheripia: fork では localOnly が削除されている
+				// @ts-expect-error cheripia: forkでは localOnly パラメータが廃止されている
 				await postAndCheckReception(homeTimeline, false, { localOnly: true });
 			});
 

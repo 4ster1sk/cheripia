@@ -125,7 +125,7 @@ describe('Note', () => {
 	});
 
 	describe('Other props', () => {
-		// cheripia: forkで期待値が異なるため skip。fork版は test-cheripia/note.test.ts で検証
+		// cheripia: forkでは localOnly パラメータが廃止され常に false になるため、ap/show は REQUEST_FAILED ではなくノートを返す。fork版は test-cheripia/note.test.ts で検証
 		test.skip('localOnly', async () => {
 			const note = (await alice.client.request('notes/create', { text: 'a', localOnly: true })).createdNote;
 			rejects(
@@ -320,7 +320,7 @@ describe('Note', () => {
 			 * TODO: this may be unexpected behavior?
 			 *       @see https://github.com/misskey-dev/misskey/issues/12409
 			 */
-			// cheripia: forkで期待値が異なるため skip。fork版は test-cheripia/note.test.ts で検証
+			// cheripia: forkではセンシティブ絵文字のリアクションが ❤ に変換されるため、上流の「絵文字のまま」という期待値は成立しない。fork版は test-cheripia/note.test.ts で検証
 			test.skip('Even if nonSensitiveOnly, remote users can react with sensitive emoji, and it is not converted', async () => {
 				const note = (await alice.client.request('notes/create', { text: 'a', reactionAcceptance: 'nonSensitiveOnly' })).createdNote;
 				const noteInB = await resolveRemoteNote('a.test', note.id, bob);
