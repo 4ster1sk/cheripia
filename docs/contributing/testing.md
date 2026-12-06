@@ -13,10 +13,20 @@ pnpm --filter misskey-js test
 Backend tests require manual preparation of servers. See the next section for more on this.
 
 ## Backend
-There are three types of test codes for the backend:
+There are four types of test codes for the backend:
 - Unit tests: [`/packages/backend/test/unit`](/packages/backend/test/unit)
-- Single-server E2E tests: [`/packages/backend/test/e2e`](/packages/backend/test/e2e)
+- Single-server E2E tests: [`/packages/backend/test/e2e`](/packages/backend/test/e2e) (misskey upstream)
+- Fork-only single-server E2E tests: [`/packages/backend/test/e2e-cheripia`](/packages/backend/test/e2e-cheripia) (cherrypick + cheripia)
 - Multiple-server E2E tests: [`/packages/backend/test-federation`](/packages/backend/test-federation)
+
+The E2E tests are split into upstream-derived tests and fork-only tests.
+`test:e2e` runs both, while the dedicated commands run only one side:
+
+| Command | Contents |
+| --- | --- |
+| `pnpm --filter backend test:e2e` | Both upstream and fork-only single-server E2E |
+| `pnpm --filter backend test:e2e:upstream` | `test/e2e` only |
+| `pnpm --filter backend test:e2e:cheripia` | `test/e2e-cheripia` only |
 
 ### Running Unit Tests or Single-server E2E Tests
 1. Create a config file:
@@ -43,6 +53,18 @@ pnpm --filter backend test:e2e -- packages/backend/test/e2e/nodeinfo.ts
 
 ### Running Multiple-server E2E Tests
 See [`/packages/backend/test-federation/README.md`](/packages/backend/test-federation/README.md).
+
+## Frontend
+Frontend E2E tests are also split into upstream (`test/e2e/`) and fork-only (`test/e2e-cheripia/`) directories.
+`test:e2e` runs both Playwright projects, while the dedicated commands run only one side:
+
+```sh
+pnpm --filter frontend test:e2e           # both
+pnpm --filter frontend test:e2e:upstream  # test/e2e only
+pnpm --filter frontend test:e2e:cheripia  # test/e2e-cheripia only
+```
+
+See the Playwright section of the frontend testing guide for the local test server prerequisites.
 
 ## Continuous integration
 Misskey uses GitHub Actions for executing automated tests.
