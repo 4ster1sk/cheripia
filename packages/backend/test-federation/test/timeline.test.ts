@@ -120,6 +120,12 @@ describe('Timeline', () => {
 				await postAndCheckReception(homeTimeline, true, { visibility: 'specified', visibleUserIds: [bobInA.id] });
 			});
 
+			// cheripia: forkで localOnly が常に false のため、このテストは成立しない。fork版は存在しない。
+			test.skip('Don\'t receive remote followee\'s localOnly Note', async () => {
+				// @ts-expect-error cheripia: fork では localOnly が削除されている
+				await postAndCheckReception(homeTimeline, false, { localOnly: true });
+			});
+
 			test('Don\'t receive remote followee\'s invisible specified-only Note', async () => {
 				await postAndCheckReception(homeTimeline, false, { visibility: 'specified' });
 			});
