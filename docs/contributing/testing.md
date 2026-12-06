@@ -49,6 +49,7 @@ If you want to run a specific test, run as a following command:
 ```sh
 pnpm --filter backend test -- packages/backend/test/unit/activitypub.ts
 pnpm --filter backend test:e2e -- packages/backend/test/e2e/nodeinfo.ts
+pnpm --filter backend test:e2e:cheripia -- packages/backend/test/e2e-cheripia/channel.ts
 ```
 
 ### Running Multiple-server E2E Tests
@@ -64,7 +65,21 @@ pnpm --filter frontend test:e2e:upstream  # test/e2e only
 pnpm --filter frontend test:e2e:cheripia  # test/e2e-cheripia only
 ```
 
-See the Playwright section of the frontend testing guide for the local test server prerequisites.
+Frontend E2E requires the test DB/Redis and a built frontend. See
+[Running Unit Tests or Single-server E2E Tests](#running-unit-tests-or-single-server-e2e-tests)
+for the DB/Redis setup, then build and run:
+
+```sh
+pnpm build
+pnpm e2e # starts the test server and runs both Playwright projects
+```
+
+An individual spec can be run against the test server with:
+
+```sh
+pnpm start-server-and-test start:test http://localhost:61812 \
+  "pnpm --filter frontend test:e2e:cheripia -- test/e2e-cheripia/user-setup-replay.spec.ts"
+```
 
 ## Continuous integration
 Misskey uses GitHub Actions for executing automated tests.
