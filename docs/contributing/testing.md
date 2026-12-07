@@ -55,6 +55,14 @@ pnpm --filter backend test:e2e:cheripia -- packages/backend/test/e2e-cheripia/ch
 ### Running Multiple-server E2E Tests
 See [`/packages/backend/test-federation/README.md`](/packages/backend/test-federation/README.md).
 
+Federation tests are also split into upstream (`test/`) and fork-only (`test-cheripia/`) directories.
+Run both with `pnpm --filter backend test:fed`, or one side only:
+
+```sh
+pnpm --filter backend test:fed:upstream
+pnpm --filter backend test:fed:cheripia
+```
+
 ## Frontend
 Frontend E2E tests are also split into upstream (`test/e2e/`) and fork-only (`test/e2e-cheripia/`) directories.
 `test:e2e` runs both Playwright projects, while the dedicated commands run only one side:
