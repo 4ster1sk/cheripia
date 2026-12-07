@@ -24,7 +24,7 @@ on:
 
 jobs:
   unit:
-    name: Unit tests (backend / ${{ matrix.target }})
+    name: Unit tests (backend / ${{ matrix.target }} / ${{ matrix.node-label }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -32,18 +32,22 @@ jobs:
         include:
           # カバレッジの収集は実行時間が伸びるので、メインのNodeバージョンでのみ行う
           - node-version-file: .node-version
+            node-label: .node-version
             target: upstream
             script: test-and-coverage:unit:upstream
             coverage: true
           - node-version-file: .node-version
+            node-label: .node-version
             target: cheripia
             script: test-and-coverage:unit:cheripia
             coverage: true
           - node-version-file: .github/min.node-version
+            node-label: min.node-version
             target: upstream
             script: test:unit:upstream
             coverage: false
           - node-version-file: .github/min.node-version
+            node-label: min.node-version
             target: cheripia
             script: test:unit:cheripia
             coverage: false
@@ -101,7 +105,7 @@ jobs:
         flags: backend-unit-${{ matrix.target }}
 
   e2e:
-    name: E2E tests (backend / ${{ matrix.target }})
+    name: E2E tests (backend / ${{ matrix.target }} / ${{ matrix.node-label }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -109,18 +113,22 @@ jobs:
         include:
           # カバレッジの収集は実行時間が伸びるので、メインのNodeバージョンでのみ行う
           - node-version-file: .node-version
+            node-label: .node-version
             target: upstream
             script: test-and-coverage:e2e:upstream
             coverage: true
           - node-version-file: .node-version
+            node-label: .node-version
             target: cheripia
             script: test-and-coverage:e2e:cheripia
             coverage: true
           - node-version-file: .github/min.node-version
+            node-label: min.node-version
             target: upstream
             script: test:e2e:upstream
             coverage: false
           - node-version-file: .github/min.node-version
+            node-label: min.node-version
             target: cheripia
             script: test:e2e:cheripia
             coverage: false
@@ -208,14 +216,16 @@ jobs:
         run: MISSKEY_CONFIG_YML=test.yml pnpm --filter backend check-migrations
 
   object-storage-e2e:
-    name: Object storage E2E tests (backend)
+    name: Object storage E2E tests (backend / ${{ matrix.node-label }})
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        node-version-file:
-          - .node-version
-          - .github/min.node-version
+        include:
+          - node-version-file: .node-version
+            node-label: .node-version
+          - node-version-file: .github/min.node-version
+            node-label: min.node-version
 
     services:
       postgres:
@@ -267,13 +277,16 @@ jobs:
           files: ./packages/backend/coverage/coverage-final.json
 
   opensearch-e2e:
+    name: OpenSearch E2E tests (backend / ${{ matrix.node-label }})
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        node-version-file:
-          - .node-version
-          - .github/min.node-version
+        include:
+          - node-version-file: .node-version
+            node-label: .node-version
+          - node-version-file: .github/min.node-version
+            node-label: min.node-version
 
     services:
       postgres:

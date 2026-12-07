@@ -20,22 +20,26 @@ on:
 
 jobs:
   test:
-    name: Federation test (${{ matrix.target }})
+    name: Federation test (${{ matrix.target }} / ${{ matrix.node-label }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
           - node-version-file: .node-version
+            node-label: .node-version
             target: upstream
             script: test:fed:upstream
           - node-version-file: .node-version
+            node-label: .node-version
             target: cheripia
             script: test:fed:cheripia
           - node-version-file: .github/min.node-version
+            node-label: min.node-version
             target: upstream
             script: test:fed:upstream
           - node-version-file: .github/min.node-version
+            node-label: min.node-version
             target: cheripia
             script: test:fed:cheripia
     steps:
