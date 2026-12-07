@@ -198,13 +198,16 @@ jobs:
           flags: backend-e2e-${{ matrix.target }}
 
   migration:
-    name: Migration tests
+    needs: prepare
+    name: Migration tests (node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-major || needs.prepare.outputs.min-major }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version-file:
-          - .node-version
-          #- .github/min.node-version
+        include:
+          - node-version-file: .node-version
+            node-label: main
+          # - node-version-file: .github/min.node-version
+          #   node-label: min
 
     services:
       postgres:
