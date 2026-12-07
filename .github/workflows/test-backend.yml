@@ -23,8 +23,28 @@ on:
   workflow_dispatch:
 
 jobs:
+  prepare:
+    name: Prepare Node versions
+    runs-on: ubuntu-latest
+    outputs:
+      main-version: ${{ steps.versions.outputs.main-version }}
+      min-version: ${{ steps.versions.outputs.min-version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          submodules: false
+      - id: versions
+        run: |
+          main="$(tr -d '[:space:]' < .node-version)"
+          min="$(tr -d '[:space:]' < .github/min.node-version)"
+          test -n "$main"
+          test -n "$min"
+          echo "main-version=$main" >> "$GITHUB_OUTPUT"
+          echo "min-version=$min" >> "$GITHUB_OUTPUT"
+
   unit:
-    name: Unit tests (backend / ${{ matrix.target }} / ${{ matrix.node-label }})
+    needs: prepare
+    name: Unit tests (${{ matrix.target }} / node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-version || needs.prepare.outputs.min-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -32,22 +52,22 @@ jobs:
         include:
           # カバレッジの収集は実行時間が伸びるので、メインのNodeバージョンでのみ行う
           - node-version-file: .node-version
-            node-label: .node-version
+            node-label: main
             target: upstream
             script: test-and-coverage:unit:upstream
             coverage: true
           - node-version-file: .node-version
-            node-label: .node-version
+            node-label: main
             target: cheripia
             script: test-and-coverage:unit:cheripia
             coverage: true
           - node-version-file: .github/min.node-version
-            node-label: min.node-version
+            node-label: min
             target: upstream
             script: test:unit:upstream
             coverage: false
           - node-version-file: .github/min.node-version
-            node-label: min.node-version
+            node-label: min
             target: cheripia
             script: test:unit:cheripia
             coverage: false
@@ -105,7 +125,8 @@ jobs:
         flags: backend-unit-${{ matrix.target }}
 
   e2e:
-    name: E2E tests (backend / ${{ matrix.target }} / ${{ matrix.node-label }})
+    needs: prepare
+    name: E2E tests (${{ matrix.target }} / node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-version || needs.prepare.outputs.min-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -113,22 +134,22 @@ jobs:
         include:
           # カバレッジの収集は実行時間が伸びるので、メインのNodeバージョンでのみ行う
           - node-version-file: .node-version
-            node-label: .node-version
+            node-label: main
             target: upstream
             script: test-and-coverage:e2e:upstream
             coverage: true
           - node-version-file: .node-version
-            node-label: .node-version
+            node-label: main
             target: cheripia
             script: test-and-coverage:e2e:cheripia
             coverage: true
           - node-version-file: .github/min.node-version
-            node-label: min.node-version
+            node-label: min
             target: upstream
             script: test:e2e:upstream
             coverage: false
           - node-version-file: .github/min.node-version
-            node-label: min.node-version
+            node-label: min
             target: cheripia
             script: test:e2e:cheripia
             coverage: false
@@ -175,7 +196,7 @@ jobs:
           flags: backend-e2e-${{ matrix.target }}
 
   migration:
-    name: Migration tests (backend)
+    name: Migration tests
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -216,16 +237,17 @@ jobs:
         run: MISSKEY_CONFIG_YML=test.yml pnpm --filter backend check-migrations
 
   object-storage-e2e:
-    name: Object storage E2E tests (backend / ${{ matrix.node-label }})
+    needs: prepare
+    name: Object storage E2E tests (node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-version || needs.prepare.outputs.min-version }})
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
         include:
           - node-version-file: .node-version
-            node-label: .node-version
+            node-label: main
           - node-version-file: .github/min.node-version
-            node-label: min.node-version
+            node-label: min
 
     services:
       postgres:
@@ -277,16 +299,17 @@ jobs:
           files: ./packages/backend/coverage/coverage-final.json
 
   opensearch-e2e:
-    name: OpenSearch E2E tests (backend / ${{ matrix.node-label }})
+    needs: prepare
+    name: OpenSearch E2E tests (node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-version || needs.prepare.outputs.min-version }})
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
         include:
           - node-version-file: .node-version
-            node-label: .node-version
+            node-label: main
           - node-version-file: .github/min.node-version
-            node-label: min.node-version
+            node-label: min
 
     services:
       postgres:

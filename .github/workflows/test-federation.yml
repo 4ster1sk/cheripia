@@ -19,27 +19,47 @@ on:
   workflow_dispatch:
 
 jobs:
+  prepare:
+    name: Prepare Node versions
+    runs-on: ubuntu-latest
+    outputs:
+      main-version: ${{ steps.versions.outputs.main-version }}
+      min-version: ${{ steps.versions.outputs.min-version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          submodules: false
+      - id: versions
+        run: |
+          main="$(tr -d '[:space:]' < .node-version)"
+          min="$(tr -d '[:space:]' < .github/min.node-version)"
+          test -n "$main"
+          test -n "$min"
+          echo "main-version=$main" >> "$GITHUB_OUTPUT"
+          echo "min-version=$min" >> "$GITHUB_OUTPUT"
+
   test:
-    name: Federation test (${{ matrix.target }} / ${{ matrix.node-label }})
+    needs: prepare
+    name: Federation test (${{ matrix.target }} / node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-version || needs.prepare.outputs.min-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
           - node-version-file: .node-version
-            node-label: .node-version
+            node-label: main
             target: upstream
             script: test:fed:upstream
           - node-version-file: .node-version
-            node-label: .node-version
+            node-label: main
             target: cheripia
             script: test:fed:cheripia
           - node-version-file: .github/min.node-version
-            node-label: min.node-version
+            node-label: min
             target: upstream
             script: test:fed:upstream
           - node-version-file: .github/min.node-version
-            node-label: min.node-version
+            node-label: min
             target: cheripia
             script: test:fed:cheripia
     steps:
