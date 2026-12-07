@@ -23,8 +23,8 @@ jobs:
     name: Prepare Node versions
     runs-on: ubuntu-latest
     outputs:
-      main-version: ${{ steps.versions.outputs.main-version }}
-      min-version: ${{ steps.versions.outputs.min-version }}
+      main-major: ${{ steps.versions.outputs.main-major }}
+      min-major: ${{ steps.versions.outputs.min-major }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -33,14 +33,16 @@ jobs:
         run: |
           main="$(tr -d '[:space:]' < .node-version)"
           min="$(tr -d '[:space:]' < .github/min.node-version)"
+          main="${main%%.*}"
+          min="${min%%.*}"
           test -n "$main"
           test -n "$min"
-          echo "main-version=$main" >> "$GITHUB_OUTPUT"
-          echo "min-version=$min" >> "$GITHUB_OUTPUT"
+          echo "main-major=$main" >> "$GITHUB_OUTPUT"
+          echo "min-major=$min" >> "$GITHUB_OUTPUT"
 
   test:
     needs: prepare
-    name: Federation test (${{ matrix.target }} / node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-version || needs.prepare.outputs.min-version }})
+    name: Federation test (${{ matrix.target }} / node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-major || needs.prepare.outputs.min-major }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
