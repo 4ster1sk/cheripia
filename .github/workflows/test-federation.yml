@@ -9,6 +9,7 @@ on:
       - packages/backend/**
       - packages/misskey-js/**
       - .github/workflows/test-federation.yml
+      - .github/workflows/prepare-node-versions.yml
   pull_request:
     branches-ignore:
       - master
@@ -16,33 +17,16 @@ on:
       - packages/backend/**
       - packages/misskey-js/**
       - .github/workflows/test-federation.yml
+      - .github/workflows/prepare-node-versions.yml
   workflow_dispatch:
 
 jobs:
   prepare:
-    name: Prepare Node versions
-    runs-on: ubuntu-latest
-    outputs:
-      main-major: ${{ steps.versions.outputs.main-major }}
-      min-major: ${{ steps.versions.outputs.min-major }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          submodules: false
-      - id: versions
-        run: |
-          main="$(tr -d '[:space:]' < .node-version)"
-          min="$(tr -d '[:space:]' < .github/min.node-version)"
-          main="${main%%.*}"
-          min="${min%%.*}"
-          test -n "$main"
-          test -n "$min"
-          echo "main-major=$main" >> "$GITHUB_OUTPUT"
-          echo "min-major=$min" >> "$GITHUB_OUTPUT"
+    uses: ./.github/workflows/prepare-node-versions.yml
 
   test:
     needs: prepare
-    name: Federation test (${{ matrix.target }} / node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-major || needs.prepare.outputs.min-major }})
+    name: Federation test (${{ matrix.target }} / node${{ fromJSON(needs.prepare.outputs.majors)[matrix.node-label] }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

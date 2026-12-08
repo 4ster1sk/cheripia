@@ -10,6 +10,7 @@ on:
       # for permissions
       - packages/misskey-js/**
       - .github/workflows/test-backend.yml
+      - .github/workflows/prepare-node-versions.yml
       - .github/misskey/test.yml
   pull_request:
     branches-ignore:
@@ -19,34 +20,17 @@ on:
       # for permissions
       - packages/misskey-js/**
       - .github/workflows/test-backend.yml
+      - .github/workflows/prepare-node-versions.yml
       - .github/misskey/test.yml
   workflow_dispatch:
 
 jobs:
   prepare:
-    name: Prepare Node versions
-    runs-on: ubuntu-latest
-    outputs:
-      main-major: ${{ steps.versions.outputs.main-major }}
-      min-major: ${{ steps.versions.outputs.min-major }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          submodules: false
-      - id: versions
-        run: |
-          main="$(tr -d '[:space:]' < .node-version)"
-          min="$(tr -d '[:space:]' < .github/min.node-version)"
-          main="${main%%.*}"
-          min="${min%%.*}"
-          test -n "$main"
-          test -n "$min"
-          echo "main-major=$main" >> "$GITHUB_OUTPUT"
-          echo "min-major=$min" >> "$GITHUB_OUTPUT"
+    uses: ./.github/workflows/prepare-node-versions.yml
 
   unit:
     needs: prepare
-    name: Unit tests (${{ matrix.target }} / node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-major || needs.prepare.outputs.min-major }})
+    name: Unit tests (${{ matrix.target }} / node${{ fromJSON(needs.prepare.outputs.majors)[matrix.node-label] }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -128,7 +112,7 @@ jobs:
 
   e2e:
     needs: prepare
-    name: E2E tests (${{ matrix.target }} / node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-major || needs.prepare.outputs.min-major }})
+    name: E2E tests (${{ matrix.target }} / node${{ fromJSON(needs.prepare.outputs.majors)[matrix.node-label] }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -199,7 +183,7 @@ jobs:
 
   migration:
     needs: prepare
-    name: Migration tests (node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-major || needs.prepare.outputs.min-major }})
+    name: Migration tests (node${{ fromJSON(needs.prepare.outputs.majors)[matrix.node-label] }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -243,7 +227,7 @@ jobs:
 
   object-storage-e2e:
     needs: prepare
-    name: Object storage E2E tests (node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-major || needs.prepare.outputs.min-major }})
+    name: Object storage E2E tests (node${{ fromJSON(needs.prepare.outputs.majors)[matrix.node-label] }})
     runs-on: ubuntu-latest
 
     strategy:
@@ -305,7 +289,7 @@ jobs:
 
   opensearch-e2e:
     needs: prepare
-    name: OpenSearch E2E tests (node${{ matrix.node-label == 'main' && needs.prepare.outputs.main-major || needs.prepare.outputs.min-major }})
+    name: OpenSearch E2E tests (node${{ fromJSON(needs.prepare.outputs.majors)[matrix.node-label] }})
     runs-on: ubuntu-latest
 
     strategy:
