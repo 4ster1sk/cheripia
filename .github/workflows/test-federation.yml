@@ -26,26 +26,26 @@ jobs:
 
   test:
     needs: prepare
-    name: Federation test (${{ matrix.target }} / node${{ fromJSON(needs.prepare.outputs.majors)[matrix.node-label] }})
+    name: Federation test (${{ matrix.target }} / node${{ fromJSON(needs.prepare.outputs['node-majors'])[matrix.node-label] }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
           - node-version-file: .node-version
-            node-label: main
+            node-label: node-main
             target: upstream
             script: test:fed:upstream
           - node-version-file: .node-version
-            node-label: main
+            node-label: node-main
             target: cheripia
             script: test:fed:cheripia
           - node-version-file: .github/min.node-version
-            node-label: min
+            node-label: node-min
             target: upstream
             script: test:fed:upstream
           - node-version-file: .github/min.node-version
-            node-label: min
+            node-label: node-min
             target: cheripia
             script: test:fed:cheripia
     steps:
