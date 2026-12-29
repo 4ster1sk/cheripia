@@ -2196,8 +2196,6 @@ declare namespace entities {
         IUpdateAutoDeleteSettingsRequest,
         IUpdateEmailRequest,
         IUpdateEmailResponse,
-        IUserGroupInvitesRequest,
-        IUserGroupInvitesResponse,
         IWebhooksCreateRequest,
         IWebhooksCreateResponse,
         IWebhooksDeleteRequest,
@@ -2368,24 +2366,6 @@ declare namespace entities {
         UsersGetFollowingUsersByBirthdayResponse,
         UsersGetFrequentlyRepliedUsersRequest,
         UsersGetFrequentlyRepliedUsersResponse,
-        UsersGroupsCreateRequest,
-        UsersGroupsCreateResponse,
-        UsersGroupsDeleteRequest,
-        UsersGroupsInvitationsAcceptRequest,
-        UsersGroupsInvitationsRejectRequest,
-        UsersGroupsInviteRequest,
-        UsersGroupsJoinedRequest,
-        UsersGroupsJoinedResponse,
-        UsersGroupsLeaveRequest,
-        UsersGroupsOwnedRequest,
-        UsersGroupsOwnedResponse,
-        UsersGroupsPullRequest,
-        UsersGroupsShowRequest,
-        UsersGroupsShowResponse,
-        UsersGroupsTransferRequest,
-        UsersGroupsTransferResponse,
-        UsersGroupsUpdateRequest,
-        UsersGroupsUpdateResponse,
         UsersListsCreateRequest,
         UsersListsCreateResponse,
         UsersListsCreateFromPublicRequest,
@@ -2440,7 +2420,6 @@ declare namespace entities {
         UserDetailed,
         User,
         UserList,
-        UserGroup,
         Achievement,
         AchievementName,
         Ad,
@@ -3087,12 +3066,6 @@ type IUpdateRequest = operations['i___update']['requestBody']['content']['applic
 type IUpdateResponse = operations['i___update']['responses']['200']['content']['application/json'];
 
 // @public (undocumented)
-type IUserGroupInvitesRequest = operations['i___user-group-invites']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type IUserGroupInvitesResponse = operations['i___user-group-invites']['responses']['200']['content']['application/json'];
-
-// @public (undocumented)
 type IWebhooksCreateRequest = operations['i___webhooks___create']['requestBody']['content']['application/json'];
 
 // @public (undocumented)
@@ -3445,7 +3418,7 @@ type NotificationsCreateRequest = operations['notifications___create']['requestB
 type NotificationsDeleteRequest = operations['notifications___delete']['requestBody']['content']['application/json'];
 
 // @public (undocumented)
-export const notificationTypes: readonly ["note", "follow", "mention", "reply", "renote", "quote", "reaction", "pollEnded", "scheduledNotePosted", "scheduledNotePostFailed", "receiveFollowRequest", "followRequestAccepted", "groupInvited", "app", "roleAssigned", "chatRoomInvitationReceived", "achievementEarned", "exportCompleted", "test", "login", "createToken"];
+export const notificationTypes: readonly ["note", "follow", "mention", "reply", "renote", "quote", "reaction", "pollEnded", "scheduledNotePosted", "scheduledNotePostFailed", "receiveFollowRequest", "followRequestAccepted", "app", "roleAssigned", "chatRoomInvitationReceived", "achievementEarned", "exportCompleted", "test", "login", "createToken"];
 
 // @public (undocumented)
 export function nyaize(text: string): string;
@@ -3514,7 +3487,7 @@ type PartialRolePolicyOverride = Partial<{
 }>;
 
 // @public (undocumented)
-export const permissions: readonly ["read:account", "write:account", "read:blocks", "write:blocks", "read:drive", "write:drive", "read:favorites", "write:favorites", "read:following", "write:following", "read:messaging", "write:messaging", "read:mutes", "write:mutes", "write:notes", "read:notifications", "write:notifications", "read:reactions", "write:reactions", "write:votes", "read:pages", "write:pages", "write:page-likes", "read:page-likes", "read:user-groups", "write:user-groups", "read:channels", "write:channels", "read:gallery", "write:gallery", "read:gallery-likes", "write:gallery-likes", "read:flash", "write:flash", "read:flash-likes", "write:flash-likes", "read:admin:abuse-user-reports", "write:admin:delete-account", "write:admin:delete-all-files-of-a-user", "read:admin:index-stats", "read:admin:table-stats", "read:admin:user-ips", "read:admin:meta", "write:admin:reset-password", "write:admin:resolve-abuse-user-report", "write:admin:send-email", "read:admin:server-info", "read:admin:show-moderation-log", "read:admin:show-user", "write:admin:suspend-user", "write:admin:unset-mfa", "write:admin:unset-user-avatar", "write:admin:unset-user-banner", "write:admin:unsuspend-user", "write:admin:meta", "write:admin:user-note", "write:admin:roles", "read:admin:roles", "write:admin:relays", "read:admin:relays", "write:admin:invite-codes", "read:admin:invite-codes", "write:admin:announcements", "read:admin:announcements", "write:admin:avatar-decorations", "read:admin:avatar-decorations", "write:admin:federation", "write:admin:account", "read:admin:account", "write:admin:emoji", "read:admin:emoji", "write:admin:queue", "read:admin:queue", "write:admin:promo", "write:admin:drive", "read:admin:drive", "write:admin:ad", "read:admin:ad", "write:invite-codes", "read:invite-codes", "write:clip-favorite", "read:clip-favorite", "read:federation", "write:report-abuse", "write:chat", "read:chat", "write:admin:official-tags", "write:admin:reindex"];
+export const permissions: readonly ["read:account", "write:account", "read:blocks", "write:blocks", "read:drive", "write:drive", "read:favorites", "write:favorites", "read:following", "write:following", "read:messaging", "write:messaging", "read:mutes", "write:mutes", "write:notes", "read:notifications", "write:notifications", "read:reactions", "write:reactions", "write:votes", "read:pages", "write:pages", "write:page-likes", "read:page-likes", "read:channels", "write:channels", "read:gallery", "write:gallery", "read:gallery-likes", "write:gallery-likes", "read:flash", "write:flash", "read:flash-likes", "write:flash-likes", "read:admin:abuse-user-reports", "write:admin:delete-account", "write:admin:delete-all-files-of-a-user", "read:admin:index-stats", "read:admin:table-stats", "read:admin:user-ips", "read:admin:meta", "write:admin:reset-password", "write:admin:resolve-abuse-user-report", "write:admin:send-email", "read:admin:server-info", "read:admin:show-moderation-log", "read:admin:show-user", "write:admin:suspend-user", "write:admin:unset-mfa", "write:admin:unset-user-avatar", "write:admin:unset-user-banner", "write:admin:unsuspend-user", "write:admin:meta", "write:admin:user-note", "write:admin:roles", "read:admin:roles", "write:admin:relays", "read:admin:relays", "write:admin:invite-codes", "read:admin:invite-codes", "write:admin:announcements", "read:admin:announcements", "write:admin:avatar-decorations", "read:admin:avatar-decorations", "write:admin:federation", "write:admin:account", "read:admin:account", "write:admin:emoji", "read:admin:emoji", "write:admin:queue", "read:admin:queue", "write:admin:promo", "write:admin:drive", "read:admin:drive", "write:admin:ad", "read:admin:ad", "write:invite-codes", "read:invite-codes", "write:clip-favorite", "read:clip-favorite", "read:federation", "write:report-abuse", "write:chat", "read:chat", "write:admin:official-tags", "write:admin:reindex"];
 
 // @public (undocumented)
 type PingResponse = operations['ping']['responses']['200']['content']['application/json'];
@@ -3887,9 +3860,6 @@ type UserDetailedNotMe = components['schemas']['UserDetailedNotMe'];
 type UserDetailedNotMeOnly = components['schemas']['UserDetailedNotMeOnly'];
 
 // @public (undocumented)
-type UserGroup = components['schemas']['UserGroup'];
-
-// @public (undocumented)
 type UserList = components['schemas']['UserList'];
 
 // @public (undocumented)
@@ -3954,60 +3924,6 @@ type UsersGetFrequentlyRepliedUsersRequest = operations['users___get-frequently-
 
 // @public (undocumented)
 type UsersGetFrequentlyRepliedUsersResponse = operations['users___get-frequently-replied-users']['responses']['200']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsCreateRequest = operations['users___groups___create']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsCreateResponse = operations['users___groups___create']['responses']['200']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsDeleteRequest = operations['users___groups___delete']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsInvitationsAcceptRequest = operations['users___groups___invitations___accept']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsInvitationsRejectRequest = operations['users___groups___invitations___reject']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsInviteRequest = operations['users___groups___invite']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsJoinedRequest = operations['users___groups___joined']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsJoinedResponse = operations['users___groups___joined']['responses']['200']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsLeaveRequest = operations['users___groups___leave']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsOwnedRequest = operations['users___groups___owned']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsOwnedResponse = operations['users___groups___owned']['responses']['200']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsPullRequest = operations['users___groups___pull']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsShowRequest = operations['users___groups___show']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsShowResponse = operations['users___groups___show']['responses']['200']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsTransferRequest = operations['users___groups___transfer']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsTransferResponse = operations['users___groups___transfer']['responses']['200']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsUpdateRequest = operations['users___groups___update']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type UsersGroupsUpdateResponse = operations['users___groups___update']['responses']['200']['content']['application/json'];
 
 // @public (undocumented)
 type UsersListsCreateFromPublicRequest = operations['users___lists___create-from-public']['requestBody']['content']['application/json'];

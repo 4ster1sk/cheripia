@@ -2593,41 +2593,9 @@ export interface Locale extends ILocale {
      */
     "close": string;
     /**
-     * グループ
-     */
-    "group": string;
-    /**
-     * グループ
-     */
-    "groups": string;
-    /**
-     * グループを作成
-     */
-    "createGroup": string;
-    /**
-     * 所有グループ
-     */
-    "ownedGroups": string;
-    /**
-     * 参加しているグループ
-     */
-    "joinedGroups": string;
-    /**
-     * 招待
-     */
-    "invites": string;
-    /**
-     * グループ名
-     */
-    "groupName": string;
-    /**
      * メンバー
      */
     "members": string;
-    /**
-     * 譲渡
-     */
-    "transfer": string;
     /**
      * タイトル
      */
@@ -2652,10 +2620,6 @@ export interface Locale extends ILocale {
      * {user}のノート
      */
     "noteOf": ParameterizedString<"user">;
-    /**
-     * グループに招待
-     */
-    "inviteToGroup": string;
     /**
      * 引用付き
      */
@@ -2753,10 +2717,6 @@ export interface Locale extends ILocale {
      */
     "uiLanguage": string;
     /**
-     * グループに招待されました
-     */
-    "groupInvited": string;
-    /**
      * {x}について
      */
     "aboutX": ParameterizedString<"x">;
@@ -2784,14 +2744,6 @@ export interface Locale extends ILocale {
      * ポップアップ
      */
     "popup": string;
-    /**
-     * グループがありません
-     */
-    "youHaveNoGroups": string;
-    /**
-     * 既存のグループに招待してもらうか、新しくグループを作成してください。
-     */
-    "joinOrCreateGroup": string;
     /**
      * ノートのアクションをホバー時のみ表示する
      */
@@ -4542,14 +4494,6 @@ export interface Locale extends ILocale {
      * 隠す
      */
     "hide": string;
-    /**
-     * グループから抜ける
-     */
-    "leaveGroup": string;
-    /**
-     * 「{name}」から抜けますか？
-     */
-    "leaveGroupConfirm": ParameterizedString<"name">;
     /**
      * モバイルデバイスのときドロワーで表示
      */
@@ -7715,20 +7659,6 @@ export interface Locale extends ILocale {
          * このお知らせに付けられるリアクションの数が上限({n}個)に達しています。
          */
         "reactionLimitExceeded": ParameterizedString<"n">;
-    };
-    "_group": {
-        /**
-         * グループオーナー
-         */
-        "leader": string;
-        /**
-         * 追放
-         */
-        "banish": string;
-        /**
-         * 本当に"{name}"さんを"{group}"から追放しますか？
-         */
-        "banishConfirm": ParameterizedString<"name" | "group">;
     };
     "_cherrypick": {
         /**
@@ -11433,14 +11363,6 @@ export interface Locale extends ILocale {
          */
         "write:page-likes": string;
         /**
-         * ユーザーグループを見る
-         */
-        "read:user-groups": string;
-        /**
-         * ユーザーグループを操作する
-         */
-        "write:user-groups": string;
-        /**
          * チャンネルを見る
          */
         "read:channels": string;
@@ -11768,10 +11690,6 @@ export interface Locale extends ILocale {
          * 指定したリストのユーザーのノート
          */
         "userList": string;
-        /**
-         * 指定したグループのユーザーのノート
-         */
-        "userGroup": string;
         /**
          * 指定した一人または複数のユーザーを除いた全てのノート
          */
@@ -12943,10 +12861,6 @@ export interface Locale extends ILocale {
          */
         "yourFollowRequestAccepted": string;
         /**
-         * {userName}があなたをグループに招待しました
-         */
-        "youWereInvitedToGroup": ParameterizedString<"userName">;
-        /**
          * アンケートの結果が出ました
          */
         "pollEnded": string;
@@ -13096,10 +13010,6 @@ export interface Locale extends ILocale {
              * フォローが受理された
              */
             "followRequestAccepted": string;
-            /**
-             * グループに招待された
-             */
-            "groupInvited": string;
             /**
              * ロールが付与された
              */
