@@ -332,7 +332,7 @@ export class NotificationService implements OnApplicationShutdown {
 
 			notifications = notificationsRes.map(x => JSON.parse(x[1][1])) as MiNotification[];
 
-			// 廃止された通知タイプ（Redisに残っている旧データを含む）は除外する
+			// cheripia: 廃止された通知タイプ（Redisに残っている旧データを含む）は除外する
 			notifications = notifications.filter(notification => !(obsoleteNotificationTypes as readonly string[]).includes(notification.type));
 
 			if (includeTypes && includeTypes.length > 0) {

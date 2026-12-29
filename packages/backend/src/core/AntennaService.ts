@@ -109,7 +109,7 @@ export class AntennaService implements OnApplicationShutdown {
 		return matchedAntennas;
 	}
 
-	// NOTE: フォローしているユーザーのノート、リストのユーザーのノート指定はパフォーマンス上の理由で無効になっている
+	// cheripia: フォローしているユーザーのノート、リストのユーザーのノート指定はパフォーマンス上の理由で無効になっている
 
 	@bindThis
 	public async checkHitAntenna(antenna: MiAntenna, note: (MiNote | Packed<'Note'>), noteUser: { id: MiUser['id']; username: string; host: string | null; isBot: boolean; }): Promise<boolean> {

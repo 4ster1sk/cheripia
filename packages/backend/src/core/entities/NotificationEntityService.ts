@@ -81,7 +81,7 @@ export class NotificationEntityService implements OnModuleInit {
 	): Promise<Packed<'Notification'> | null> {
 		const notification = src;
 
-		// 廃止された通知タイプ（Redisに残っている可能性がある）は表示しない
+		// cheripia: 廃止された通知タイプ（Redisに残っている可能性がある）は表示しない
 		if ((obsoleteNotificationTypes as readonly string[]).includes(notification.type)) return null;
 
 		if (options.checkValidNotifier !== false && !(await this.#isValidNotifier(notification, meId))) return null;

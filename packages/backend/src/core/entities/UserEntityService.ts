@@ -355,7 +355,7 @@ export class UserEntityService implements OnModuleInit {
 		const streamKey = `notificationTimeline:${userId}`;
 		const latestReadNotificationId = await this.redisClient.get(`latestReadNotification:${userId}`);
 
-		// 通知ストリームは perUserNotificationsMaxCount で上限管理されているため、
+		// cheripia: 通知ストリームは perUserNotificationsMaxCount で上限管理されているため、
 		// 未読件数も同じ上限件数だけ走査して廃止済み通知タイプを除外する
 		const notificationsRes = await this.redisClient.xrevrange(
 			streamKey,
@@ -365,7 +365,7 @@ export class UserEntityService implements OnModuleInit {
 		);
 
 		for (const [entryId, fields] of notificationsRes) {
-			// 既読位置の通知自体は未読に含めない
+			// cheripia: 既読位置の通知自体は未読に含めない
 			if (latestReadNotificationId != null && entryId === latestReadNotificationId) continue;
 
 			const dataIndex = fields.indexOf('data');
@@ -376,7 +376,7 @@ export class UserEntityService implements OnModuleInit {
 				if (notification.type != null && (obsoleteNotificationTypes as readonly string[]).includes(notification.type)) continue;
 				response.unreadCount++;
 			} catch {
-				// 壊れた通知データは未読件数に含めない
+				// cheripia: 壊れた通知データは未読件数に含めない
 			}
 		}
 
