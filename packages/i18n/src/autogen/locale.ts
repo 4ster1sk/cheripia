@@ -2593,9 +2593,17 @@ export interface Locale extends ILocale {
      */
     "close": string;
     /**
+     * 招待
+     */
+    "invites": string;
+    /**
      * メンバー
      */
     "members": string;
+    /**
+     * 譲渡
+     */
+    "transfer": string;
     /**
      * タイトル
      */
@@ -11362,6 +11370,14 @@ export interface Locale extends ILocale {
          * ページのいいねを操作する
          */
         "write:page-likes": string;
+        /**
+         * ユーザーグループを見る
+         */
+        "read:user-groups": string;
+        /**
+         * ユーザーグループを操作する
+         */
+        "write:user-groups": string;
         /**
          * チャンネルを見る
          */
